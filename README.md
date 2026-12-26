@@ -1,58 +1,160 @@
+<div align="center">
+
 # مسارات الهندسة العكسية
 
-تطبيق Flutter جديد لمعرض ثماني دورات في هندسة البرمجيات العكسية، مع صفحة تفاصيل
-لكل دورة وفلترة وبحث ومرجعيات محفوظة محليًا. الواجهة عربية من اليمين إلى اليسار،
-والإدارة تُدار بـ Riverpod.
+**معرض عربي لدورات هندسة البرمجيات العكسية — مبني بـ Flutter وRiverpod**
 
-![معاينة للتطبيق](docs/preview.png)
+[![Flutter](https://img.shields.io/badge/Flutter-3.50.4-02569B?logo=flutter&logoColor=white)](https://flutter.dev)
+[![Dart](https://img.shields.io/badge/Dart-3.14-0175C2?logo=dart&logoColor=white)](https://dart.dev)
+[![Tests](https://img.shields.io/badge/tests-9%20passing-brightgreen)](test/)
+[![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
-- بحث في الاسم أو المزوّد أو المدرّس
-- فلاتر: الكل، مجاني، مدفوع، متقدم
-- إضافة/إزالة من المرجعيات مع حفظ محلي
-- صفحة تفاصيل لكل دورة: المزوّد، المدرّس، المستوى، المدة، السعر، وما ستتعلمه
+<img src="docs/preview.png" alt="لقطة من شاشة التطبيق: قائمة الدورات" width="420">
 
-## التشغيل
+</div>
+
+## نظرة عامة
+
+تطبيق Flutter يعرض ثماني دورات في هندسة البرمجيات العكسية، بواجهة عربية كاملة من
+اليمين إلى اليسار. لكل دورة صفحة تفاصيل مستقلة، ويمكن البحث في القائمة وتصفيتها
+وحفظ الدورات في «المرجعيات» محليًا.
+
+المحتوى مأخوذ من تقرير Class Central: «أفضل 8 دورات في الهندسة العكسية لعام 2026:
+من غيدرا إلى آي دي إيه برو» (إصدار 2027 من أكثر 250 دورة شعبية)، ولم تُضاف
+أسعار أو روابط غير مذكورة فيه.
+
+## الميزات
+
+- **قائمة الدورات:** ثماني بطاقات تعرض العنوان والمزوّد والمدرّس والمستوى والمدة
+  والسعر.
+- **البحث:** في عنوان الدورة أو اسم المزوّد أو المدرّس.
+- **الفلاتر:** الكل، مجاني، مدفوع، متقدم.
+- **المرجعيات:** إضافة أي دورة أو إزالتها، مع حفظ محلي عبر
+  `shared_preferences` يبقى بين التشغيلات.
+- **صفحة التفاصيل:** المزوّد، المدرّس، المستوى، المدة، السعر، ملخص، قائمة «ما
+  ستتعلم» ونقاط بارزة.
+- **عربية RTL:** تخطيط من اليمين إلى اليسار، ونصوص عربية كاملة مع عناوين
+  الدورات الإنجليزية كما وردت في المصدر.
+- **Material 3** مع سمة مشتقة من لون واحد (`0xFF0F766E`).
+
+## البدء السريع
+
+### المتطلبات
+
+- Flutter `3.50.4` (stable) مع Dart `3.14`
+- منصة متاحة: Chrome للويب، أو Android SDK لبناء أندرويد
+
+### التشغيل
 
 ```bash
 flutter pub get
-flutter run -d chrome      # لوحة ويب
-flutter run -d windows     # أو جهاز/منصة متاحة
+flutter run -d chrome        # الويب
+flutter run -d <device-id>   # أو جهاز/محاكي متاح
 ```
 
-## الاختبارات
+### البناء
+
+```bash
+flutter build web            # الناتج في build/web
+flutter build apk --release  # يحتاج Android SDK وJava
+```
+
+## الاختبارات والجودة
 
 ```bash
 flutter test
+flutter analyze
 ```
 
-يشمل اختبار واجهة: عرض الثمانية، البحث، الفلتر المجاني، فتح صفحة التفاصيل،
-وتحديث عدّاد المرجعيات؛ واختبار بيانات: تفرّد المعرّفات واكتمال الحقول.
+**النتائج في هذا الإصدار:** 9 اختبارات ناجحة (6 اختبارات واجهة، 3 اختبارات
+بيانات).
 
-## البناء
+| الملف | ما يغطيه |
+|---|---|
+| `test/catalog_test.dart` | عرض الدورات الثمانية، البحث، الفلاتر (مجاني/مدفوع)، فتح صفحة التفاصيل، تحديث عدّاد المرجعيات |
+| `test/course_data_test.dart` | تفرّد المعرّفات، اكتمال الحقول، اتساق تصنيف السعر |
 
-```bash
-flutter build web      # ناتج ويب في build/web
-flutter build apk --release   # يحتاج Android SDK وJava
-```
+`flutter analyze` بلا أخطاء أو تحذيرات؛ تبقى خمس ملاحظات معلومات عن اعتماد
+`package:flutter/material.dart` في Flutter 3.50 (البديل المقترح `material_ui`
+غير مطلوب في `pubspec.yaml`).
 
 ## البيانات
 
-ثمانية دورات مأخوذة من تقرير Class Central «أكثر 250 دورة تدريبية شعبية عبر
-الإنترنت (إصدار 2027)»، قسم هندسة البرمجيات العكسية: Hackaday، Malware
-Unicorn، TryHackMe، Kevin Thomas، CNIT 126، Cybrary، Pluralsight، و
-PentesterAcademy. المعلومات (المزوّد، المدرّب، المستوى، المدة، الوصف، ما ستتعلمه)
-مأخوذة من المقال، ولم تُضاف أسعار أو روابط غير مذكورة فيه.
+| # | الدورة | المزوّد | المدرّب | المستوى | المدة | السعر |
+|---|---|---|---|---|---|---|
+| 1 | Introduction to Reverse Engineering with Ghidra | Hackaday | Matthew Alt | مبتدئ | 4 إلى 5 ساعات | مجاني |
+| 2 | Reverse Engineering 101 | Malware Unicorn | Amanda Rousseau | مبتدئ | 4 إلى 5 ساعات | مجاني |
+| 3 | Reverse Engineering Intro to Windows | TryHackMe | فريق TryHackMe | مبتدئ | غير متوفر | مجاني |
+| 4 | Reverse Engineering For Everyone! | Kevin Thomas | Kevin Thomas | مبتدئ | غير متوفر | مجاني |
+| 5 | CNIT 126: Practical Malware Analysis | City College of San Francisco | Sam Bowne | مبتدئ | 16 أسبوعًا | مجاني |
+| 6 | Intro to Malware Analysis and Reverse Engineering | Cybrary | Sean Pierce | متقدم | 9 ساعات | مجاني بحدود (الشهادة مدفوعة) |
+| 7 | Security for Hackers and Developers: Reverse Engineering | Pluralsight | Dr. Jared DeMott | متوسط | 2 ساعة 4 دقائق | مدفوع مع تجربة مجانية |
+| 8 | Reverse Engineering Linux 32-bit Applications | PentesterAcademy | Philip Polstra | مبتدئ | غير متوفر | مدفوع |
 
-## بنية المشروع
+التصنيف في الفلاتر: الدورات المجانية هي الستّ التي يبدأ سعرها بـ «مجاني»
+(بما فيها Cybrary بوصول محدود)، والمدفوعة هما Pluralsight وPentesterAcademy.
 
-```
+## البنية المعمارية
+
+تم إنشاء الحالة بـ Riverpod داخل `lib/providers/catalog_state.dart`:
+
+- `coursesProvider`: `Provider<List<Course>>` يعيد القائمة الثابتة.
+- `favoritesProvider`: `NotifierProvider<FavoritesNotifier, Set<String>>` يحفظ
+  المعرّفات في `shared_preferences` تحت المفتاح `favorite_course_ids`.
+- `selectedCourseProvider`: `Provider.family<Course?, String>` لاسترجاع دورة
+  بواسطة المعرّف في صفحة التفاصيل.
+- `CourseFilter`: تعداد للفلاتر مع امتداد `label` و`matches`.
+
+```text
 lib/
-  main.dart                 نقطة البدء وإعداد SharedPreferences
-  models/course.dart        نموذج الدورة
-  data/courses.dart         بيانات الثمانية دورات
-  providers/catalog_state.dart   Riverpod: القائمة، المرجعيات، الفلاتر
-  screens/catalog_screen.dart    القائمة مع البحث والفلاتر
-  screens/course_detail_screen.dart صفحة التفاصيل
-  widgets/course_card.dart       بطاقة الدورة
-test/                       اختبارات الواجهة والبيانات
+├── main.dart                       نقطة البدء وإعداد SharedPreferences
+├── models/
+│   └── course.dart                 نموذج الدورة
+├── data/
+│   └── courses.dart                بيانات الدورات الثمانية
+├── providers/
+│   └── catalog_state.dart          مزوّدات Riverpod والفلاتر
+├── screens/
+│   ├── catalog_screen.dart         القائمة والتعليم والفلترة
+│   └── course_detail_screen.dart   صفحة التفاصيل
+└── widgets/
+    └── course_card.dart            بطاقة الدورة
+test/
+├── catalog_test.dart
+└── course_data_test.dart
 ```
+
+## ملاحظات وحدود
+
+- القائمة ثابتة العدد (ثماني دورات) وتُعرض داخل `SingleChildScrollView`؛ عند
+  توسّع الكتالوج يُفضَّل الانتقال إلى `ListView.builder`.
+- لا توجد روابط خارجية للدورات لأن المقال المصدر لم يذكر عناوين URL.
+- منصة أندرويد مولّدة في `android/`، لكن APK لم يُبنَ أو يُختبر لعدم توفر
+  Android SDK على جهاز البناء.
+- البحث والفلترة حالة محلية داخل الشاشة، وليسا محفوظين بين التشغيلات.
+
+## خارطة الطريق
+
+- إضافة روابط الدورات الرسمية بعد التحقق منها.
+- الانتقال إلى قائمة كسولة عند زيادة عدد الدورات.
+- اختبار بناء أندرويد وإضافة تكامل مستمر (GitHub Actions).
+- إضافة لغة إنجليزية للواجهة.
+
+## English Overview
+
+**Reverse Engineering Paths** is a Flutter catalog of eight reverse-engineering
+courses with an Arabic RTL interface. It offers search, filters (all / free /
+paid / advanced), a detail page per course and locally persisted favorites.
+State is managed with Riverpod and the UI uses Material 3.
+
+- Run: `flutter pub get && flutter run -d chrome`
+- Test: `flutter test` (9 passing)
+- Build: `flutter build web`
+
+Course data comes from Class Central's 2027 report on the most popular online
+courses; descriptions, levels, workloads and prices were taken from the source
+article, with no invented links or prices.
+
+## الترخيص
+
+هذا المشروع تحت رخصة MIT — انظر [LICENSE](LICENSE).
