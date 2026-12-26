@@ -94,6 +94,25 @@ flutter analyze
 التصنيف في الفلاتر: الدورات المجانية هي الستّ التي يبدأ سعرها بـ «مجاني»
 (بما فيها Cybrary بوصول محدود)، والمدفوعة هما Pluralsight وPentesterAcademy.
 
+## توسيع الكتالوج من HuggingFace
+
+أُضيف السكربت `tools/convert_hf_courses.py` لتحويل مجموعة
+[azrai99/coursera-course-dataset](https://huggingface.co/datasets/azrai99/coursera-course-dataset)
+(رخصة Apache-2.0، 6,645 دورة) إلى نفس مخطط `Course` المستخدم في التطبيق:
+
+```bash
+python3 tools/convert_hf_courses.py                  # أعلى 500 دورة تسجيلًا → assets/data/courses.json
+python3 tools/convert_hf_courses.py --limit 0        # كل الدورات (6,645)
+python3 tools/convert_hf_courses.py --min-rating 4.5 --min-reviews 100 --sort rating
+python3 tools/convert_hf_courses.py --csv coursera_course_2024.csv --out assets/data/courses.json
+```
+
+- المصدر لا يحتوي عمود سعر، لذلك `priceLabel` = «غير محدد» بلا اختراع أسعار.
+- الوصف والمهارات تبقى بالإنجليزية كما في المصدر؛ المستوى والمدة يحوّلان إلى العربية.
+- الناتج `assets/data/courses.json` (500 دورة، نحو 550 كيلوبايت) جاهز للتحميل
+  كـ asset، ولم يُربط بعد بشاشة الكتالوج.
+- المصدر برخصة Apache-2.0 ويُذكر في `meta.source` داخل الملف الناتج.
+
 ## البنية المعمارية
 
 تم إنشاء الحالة بـ Riverpod داخل `lib/providers/catalog_state.dart`:
