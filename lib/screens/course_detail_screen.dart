@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../providers/catalog_state.dart';
 
@@ -20,6 +21,9 @@ class CourseDetailScreen extends ConsumerWidget {
         body: const Center(child: Text('الدورة غير متوفرة')),
       );
     }
+
+    final url = course.url;
+    final isCoursera = url != null && url.contains('coursera.org');
 
     return Scaffold(
       appBar: AppBar(
@@ -94,9 +98,19 @@ class CourseDetailScreen extends ConsumerWidget {
                 Chip(label: Text(highlight)),
             ],
           ),
+          if (url != null && url.isNotEmpty) ...[
+            const SizedBox(height: 24),
+            FilledButton.icon(
+              onPressed: () => launchUrl(Uri.parse(url)),
+              icon: const Icon(Icons.open_in_new),
+              label: const Text('فتح الدورة على Coursera'),
+            ),
+          ],
           const SizedBox(height: 24),
           Text(
-            'المصدر: تقرير Class Central عن أكثر الدورات الشعبية عبر الإنترنت (إصدار 2027)، قسم الهندسة العكسية.',
+            isCoursera
+                ? 'المصدر: مجموعة بيانات Coursera على HuggingFace (رخصة Apache-2.0).'
+                : 'المصدر: تقرير Class Central عن أكثر الدورات الشعبية عبر الإنترنت (إصدار 2027)، قسم الهندسة العكسية.',
             style: Theme.of(context).textTheme.bodySmall?.copyWith(
                   color: Theme.of(context).colorScheme.onSurfaceVariant,
                 ),

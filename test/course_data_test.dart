@@ -18,10 +18,12 @@ void main() {
     }
   });
 
-  test('التصنيفات متسقة مع السعر', () {
+  test('تصنيف السعر: ست مجانية واثنتان مدفوعتان', () {
+    expect(kCourses.where((course) => course.isFree), hasLength(6));
+    expect(kCourses.where((course) => course.isPaid), hasLength(2));
     for (final course in kCourses) {
-      expect(course.isFree || course.isPaid, isTrue, reason: course.id);
-      expect(course.isFree, !course.isPaid, reason: course.id);
+      expect(course.isFree && course.isPaid, isFalse, reason: course.id);
+      expect(course.url, isNull, reason: course.id);
     }
   });
 }

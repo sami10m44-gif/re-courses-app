@@ -2,13 +2,25 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../data/courses.dart';
+import '../data/dataset_courses.dart';
 import '../models/course.dart';
 
 final sharedPrefsProvider = Provider<SharedPreferences>((ref) {
   throw UnimplementedError('Override sharedPrefsProvider in main()');
 });
 
+/// الدورات المنتقاة يدويًا (الثماني دورات من تقرير Class Central).
 final coursesProvider = Provider<List<Course>>((ref) => kCourses);
+
+/// الدورات الإضافية المحوّلة من مجموعة Coursera على HuggingFace.
+final datasetCoursesProvider =
+    FutureProvider<List<Course>>((ref) => loadDatasetCourses());
+
+/// كل الدورات: المنتقاة ثم دورات المجموعة. تُستخدم للبحث عن دورة بمعرّفها.
+final allCoursesProvider = Provider<List<Course>>((ref) {
+  final dataset = ref.watch(datasetCoursesProvider).valueOrNull ?? const <Course>[];
+  return <Course>[...kCourses, ...dataset];
+});
 
 final favoritesProvider =
     NotifierProvider<FavoritesNotifier, Set<String>>(FavoritesNotifier.new);
@@ -38,7 +50,7 @@ class FavoritesNotifier extends Notifier<Set<String>> {
 
 final selectedCourseProvider =
     Provider.family<Course?, String>((ref, id) {
-  for (final course in ref.watch(coursesProvider)) {
+  for (final course in ref.watch(allCoursesProvider)) {
     if (course.id == id) return course;
   }
   return null;
